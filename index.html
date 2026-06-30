@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>竹仁國小地震防災任務</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="brand-bar">
+        <div class="brand-lockup">
+          <img class="school-logo" src="校徽.jpg" alt="竹仁國小校徽">
+          <div>
+            <p class="school-name" data-i18n="schoolName">竹仁國小</p>
+            <h1 data-i18n="gameTitle">地震防災任務</h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="soundToggle" type="button" aria-label="音效" title="音效">♪</button>
+          <button class="lang-toggle" id="langToggle" type="button">English</button>
+        </div>
+      </header>
+
+      <section class="status-strip" aria-label="遊戲狀態">
+        <div><span data-i18n="sceneLabel">場景</span><strong id="sceneName">教室</strong></div>
+        <div><span data-i18n="scoreLabel">分數</span><strong id="score">0</strong></div>
+        <div><span data-i18n="timeLabel">時間</span><strong id="timer">04:00</strong></div>
+        <div><span data-i18n="mistakeLabel">提醒</span><strong id="mistakes">0</strong></div>
+      </section>
+
+      <section class="stage-wrap">
+        <div class="stage" id="stage" aria-live="polite">
+          <img class="scene-art" id="sceneArt" src="assets/classroom.png" alt="">
+          <div class="hotspots" id="hotspots"></div>
+          <div class="sequence-track is-hidden" id="sequenceTrack"></div>
+
+          <div class="start-screen" id="startScreen">
+            <div class="start-panel">
+              <img class="start-logo" src="校徽.jpg" alt="竹仁國小校徽">
+              <p class="kicker" data-i18n="schoolName">竹仁國小</p>
+              <h2 data-i18n="startTitle">地震防災任務</h2>
+              <p data-i18n="startText">完成觀察、反應、排序與路線判斷，安全抵達操場集合點。</p>
+              <button class="primary-action" id="startGame" type="button" data-i18n="startButton">開始任務</button>
+            </div>
+          </div>
+
+          <div class="end-screen is-hidden" id="endScreen">
+            <div class="start-panel">
+              <img class="start-logo" src="校徽.jpg" alt="竹仁國小校徽">
+              <p class="kicker" data-i18n="schoolName">竹仁國小</p>
+              <h2 id="endingTitle">安全達人</h2>
+              <p id="endingText">你完成了竹仁國小地震防災任務。</p>
+              <ul class="review-list" id="reviewList"></ul>
+              <button class="primary-action" id="restartGame" type="button" data-i18n="restartButton">再玩一次</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mission-panel">
+        <div class="mission-copy">
+          <p class="phase" id="phase">震前準備</p>
+          <h2 id="missionTitle">先檢查教室裡的安全準備</h2>
+          <p id="missionText">點選可以提升安全的物品或位置。</p>
+        </div>
+        <div class="choice-grid" id="choices"></div>
+        <p class="feedback" id="feedback" role="status"></p>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
